@@ -39,11 +39,11 @@ I build, port, and benchmark AI/ML tools and decide what to keep by measurementâ
 
 ---
 
-## Open-Source & GSoC Focus
+## Open-Source & Engineering Focus
 
 - **AI Tooling & Verification:** Zero-dep stdio MCP servers, deterministic Vault/Markdown linters, and reproducible evaluation harnesses.
-- **Rust & Systems:** Low-memory vector quantization, AVX2 inference, and CLI/tooling contributions (`bevy`, `uutils/coreutils`, `ruff`, handwritten `rust-clippy`).
-- **3D, Media & Wiki:** Blender Python (`bpy`) / `NodeToPython` / `fake-bpy-module`, Skia/FFmpeg pipelines, MediaWiki tooling, and Japanese speech/G2P (`o24s`).
+- **Rust & Systems:** Low-memory vector quantization (`std`-only 4-bit TurboQuant), AVX2 bit-sliced inference, and local GPU/VRAM orchestration.
+- **3D, Media & Wiki:** Chromium-free Skia/FFmpeg 2D rendering pipelines, Blender Python (`bpy`), MediaWiki/Three.js tooling, and Japanese speech/G2P runtimes.
 
 ---
 
