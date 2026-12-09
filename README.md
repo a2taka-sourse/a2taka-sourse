@@ -1,36 +1,54 @@
 # a2taka
 
-機械学習モデルの学習・移植・評価、シミュレーション、制作ツールの開発をしています。動作だけでなく、比較実験や計測で採否を確かめる工程を大切にしています。
+**Verification-first AI/ML systems, Rust performance tooling, Chromium-free Skia rendering, and zero-dependency MCP servers.**
 
-> **In English** — I train, port, and evaluate ML models, and I decide what to keep by measurement. Highlights: LoRA fine-tuning of the π0.5 vision-language-action model for the PARC2026 robot-learning competition (solo entry; qualifier rank 151 of 411, top 200 advanced; eliminated in final round 1 at rank 147 of 174; with a written retrospective of what failed); an NNUE evaluator ported to the YaneuraOu shogi engine, verified bit-exact against the reference on 9,112 positions; skia-frames, a parallel Skia renderer for transparent PNG sequences; and a file-manager-style explorer for any MediaWiki. Interested in ML engineering, model evaluation, and infrastructure internships.
+I build, port, and benchmark AI/ML tools and decide what to keep by measurement—shipping reproducible test suites, numerical parity checks, and honest out-of-sample failure records.
 
-## [新訳Wikiの3Dビューア](https://shikabaton.miraheze.org/wiki/3D%E3%83%93%E3%83%A5%E3%83%BC%E3%82%A2?view=globe&layer=elev)
+---
 
-共同制作の架空世界「下腦（geno）」を、球体を回しながら見られるデモです。標高・植生・人口などの層を切り替えられます。環境決定で得たデータをThree.jsで可視化し、MediaWikiの記事内に組み込みました。
+## Featured Public Repositories (Pinned 6)
 
-## 機械学習・ロボティクス
+| Repository | Focus | Verified Highlights |
+| --- | --- | --- |
+| **[analogy-bench](https://github.com/a2taka-sourse/analogy-bench)** | Stateful Memory Compiler, Rust 4-bit Quantizer & MCP | Pure-`std` Rust TurboQuant (`7.876×` compression, `Recall@10 = 0.9380`, `290–510 µs`); `0/24` stale leaks (`35/35` tests); `84.4%` token savings; RMU 3B causal proof (`0.5568` vs Sonnet `0.5300`); stdio MCP + [Live UI](https://analogy-bench.onrender.com/) |
+| **[skia-frames](https://github.com/a2taka-sourse/skia-frames)** | Chromium-free parallel 2D video renderer | 12-thread `@napi-rs/canvas` (Google Skia) workers in Node.js; rendered **8,858 transparent PNG frames in 4m57s** on 8 GB RAM with `IEND` integrity checks |
+| **[escalation-ledger](https://github.com/a2taka-sourse/escalation-ledger)** | Crisis escalation model & audit MCP server | Calibrated on **216 historical crises** (ICB v16; log-lik `-81.84`, Brier `0.118`, AUC `0.71`); cross-source sanctions discrepancy ledger, CLI, and 4-tool stdio MCP server |
+| **[telegraph-escrow](https://github.com/a2taka-sourse/telegraph-escrow)** | Pay-per-query EIP-191 escrow SDK & CLI | Lightweight `viem`-only escrow ledger ensuring failed paid API queries are not billed |
+| **[parc2026-vla](https://github.com/a2taka-sourse/parc2026-vla)** | Robotics VLA (π0.5) LoRA & failure analysis | Solo entry in PARC2026 (LIBERO-Plus); Qualifier **151 / 411** (advanced to Finals), Final R1 147 / 174 + structured Track 3 retrospective |
+| **[raiten-shogi](https://github.com/a2taka-sourse/raiten-shogi)** | Custom-variant Shogi & YaneuraOu NNUE | **禮天将棋（raiten）** — NNUE ported to YaneuraOu, **bit-exact across 9,112 positions** vs Fairy-Stockfish; `2–3×` NPS (`145W–55L`); v6 trained on **41.41M self-play positions** (`189W–111L`) |
 
-- **[PARC2026](https://weblab.t.u-tokyo.ac.jp/physical-ai-competition/)** — ロボット基盤モデル π0.5 のLoRA適応と評価。個人参加で予選を **411人中151位**（上位200名が通過）で抜け、本選第1ラウンドは174人中147位で敗退しました。効かなかった手法と Track 3 の反省まで記録しています。[ノートブック・試した手法・Track 3 の反省](https://github.com/a2taka-sourse/parc2026-vla)
-- **[禮天将棋（raiten）](https://github.com/a2taka-sourse/raiten-shogi)** — 独自ルールのブラウザ対局を実装。別のエンジン実装でNNUEをやねうら王に移植し、参照実装と **9,112局面** で評価値が一致。v6はv5との比較対局300局で189勝でした。
-- **音声合成の学習と評価**（非公開） — 6,989クリップ・約7.08時間の単一話者データでStyle-Bert-VITS2を学習。チェックポイント、推論設定、実聴サンプルを比較しました。
-- **GCI データ分析**（非公開：講座の規約による） — 表形式データの予測コンペに参加し、複数モデルのアンサンブルを比較。最終課題では離職予測に取り組みました。
+---
 
-## シミュレーション・開発基盤
+## Additional Public, Testnet & Active Engineering
 
-- **下腦（geno）｜環境決定** — 共同制作の架空世界で、設定を物理条件に落とす条件アトラスと気候計算の設計・検証を担当。2次元のエネルギー収支モデルとExoPlaSimを使い、地形・気候・食料・人口の計算をつなぎました。[領土変遷と歴史の映像](https://www.youtube.com/watch?v=ybAFa3ah-os)
-- **[Wiki Explorer](https://github.com/a2taka-sourse/geno-wiki-explorer)** — MediaWiki のカテゴリと記事をフォルダーのように歩けるブラウザUI。Wikipedia を含む任意の Wiki に向けられます。同じ共同制作で、MediaWikiへの1,334記事の移行にも関わりました。
-- **下腦（geno）の設定検索**（非公開・休止中） — Wiki の記事を800字ごとに分けて埋め込みベクトル化し、pgvector で類似検索する仕組み（カテゴリで絞り込み可）と、架空言語の資料だけを根拠に答え、資料にないことは「記載なし」と返す質問応答アプリを作りました。検索結果を生成に渡す一続きの RAG にはまだつないでいません。
-- **エージェント用ゲートウェイ**（非公開） — ツール呼び出しとセッション間通信をつなぐローカルゲートウェイを構築し、動作を確認しました。
-- **ローカルAI環境**（非公開） — LinuxのGPU機を構築し、Windowsから学習・推論・3D生成を実行する作業環境を整えました。
+- **[geno-wiki-explorer](https://github.com/a2taka-sourse/geno-wiki-explorer)** & **[3D Globe Viewer](https://shikabaton.miraheze.org/wiki/3D%E3%83%93%E3%83%A5%E3%83%BC%E3%82%A2?view=globe&layer=elev)** — File-manager-style browser explorer for any MediaWiki, 1,334-article migration, and Three.js globe visualization for the collaborative world **下腦（geno）**, backed by coupled ExoPlaSim × Veros climate simulation (`0.792` GPCP land precipitation log-correlation).
+- **BotGuard** *(Live Gno `onyx-1` Testnet: [r/g1vrctyvv7ueac95qjgevgwhgfv7lxehdm4rye4r/botguard](https://latest.testnets.gno.land/r/g1vrctyvv7ueac95qjgevgwhgfv7lxehdm4rye4r/botguard))* — Pure-Gno Realm (`6/6` tests) enforcing strategy pre-registration, trial-deflated E-Process gates, role separation, and Tombstone Ledger, paired with a live-exchange Python linter + 4-bit TurboQuant duplicate blocker.
+- **mdtomovie** *(local)* — Deterministic Markdown-to-MP4 Skia engine with per-card MD5 incremental caching (**~58 fps at 1080p**, dual-character alpha rigs, `7/7` tests).
+- **[VoiceCircuits](https://github.com/a2taka-sourse/VoiceCircuits)** & **yomi** — Rust AVX2 bit-sliced runtime for [Griffith](https://github.com/tsukushi-gate/Griffith) LUT logic circuits and [haqumei](https://github.com/o24s/haqumei) Japanese G2P: replaced ONNX Runtime in `"何"` prediction with an exact Rust truth table (`35.6 µs → 0.157 µs`, 0 mismatches across 20k tests) and evaluated Irodori-TTS 1-layer MLP via `vceval` (`1.76 µs/frame` 1T / `0.37 µs/frame` 6T = `55–259×` kernel speedup, `0/23,040` bit mismatches).
+- **[sort_xplore](https://github.com/a2taka-sourse/sort_xplore)** (`v2` branch) — Combinatorial search & Lean 4 formal verification: Burnt Pancake full `n=10` exact table (`3,715,891,200` states, `D(10)=18`), `n=13` IDA* `38.8–40.1×` speedup, Pierre even-`n` witnesses up to `n=5000`, Ratliff–Rosenthal DP, and Sorting Networks AVX2/SAT toolkit.
+- **TubeLab** *(local)* — Chrome MV3 extension + standalone Web Studio + stdio MCP server (`34/34` tests).
+- **Style-Bert-VITS2** *(private)* — 6,989 clips (7.08h) Japanese speech dataset, Whisper CER evaluation, and 50% linear checkpoint merge (ep5+ep12).
 
-## 映像・音楽・3D
+---
 
-- **[skia-frames](https://github.com/a2taka-sourse/skia-frames)** — 描画関数を一つ書けば、Skia で透過PNG連番を並列に描き出す Node.js ツール。長尺映像の図表 8,858枚を、メモリ8 GBのPCで4分57秒で描画した実績があります。
-- **[骨粉史](https://www.youtube.com/watch?v=yG7qadPqosU)** — 約86分の歴史映像の共同制作。長尺を章ごとにレンダリングし、エンコードと出力の検証を進めました。
-- **UNSLITHER**（制作中・非公開） — 楽曲制作でローカルAIの **YuE2** を使用。音源分離、ピッチ・ビート検出、MIDI化、楽器の差し替えも制作工程に組み込みました。
-- **ローカル3D生成とBlender**（制作中・非公開） — 画像から生成した3Dメッシュをローカルで扱い、Blenderで編集するワークフローを整備。PC教室のレイアウトの3D再現にも取り組んでいます。
+## Competitions & Credentials
 
+- **University of Tokyo (Matsuo–Iwasawa Lab)** — GCI 2026 Summer Advanced Certificate & **Competition High Score Award**; Intensive Course *Large Language Models 1* (2026) Certificate.
+- **PARC2026 (AIRoA × UTokyo Matsuo–Iwasawa Lab)** — Solo entry; Qualifier 151 / 411 → Finals.
+- **Kaggle Gemma 4 Developer Agent Competition (Dec 2026)** — E4B small-model track (`0.08` public; `173 / 358` pure small-model private cohort) with multi-turn tooling failure audit.
 
-機械学習エンジニアリング、モデル評価、開発基盤のインターンに関心があります。
+---
 
-連絡先: contact@a2taka.is-a.dev
+## Open-Source & GSoC Focus
+
+- **AI Tooling & Verification:** Zero-dep stdio MCP servers, deterministic Vault/Markdown linters, and reproducible evaluation harnesses.
+- **Rust & Systems:** Low-memory vector quantization, AVX2 inference, and CLI/tooling contributions (`bevy`, `uutils/coreutils`, `ruff`, handwritten `rust-clippy`).
+- **3D, Media & Wiki:** Blender Python (`bpy`) / `NodeToPython` / `fake-bpy-module`, Skia/FFmpeg pipelines, MediaWiki tooling, and Japanese speech/G2P (`o24s`).
+
+---
+
+## 日本語サマリー
+
+比較実験・数値検証・再現テストまで含めて実装する、検証重視のAI/ML・Rust・Skia・MCPエンジニアです。`analogy-bench`（Rust 4-bit量子化・Stateful Memory Compiler・MCPサーバー）、`skia-frames`（8GB RAMで透過PNG 8,858枚を4分57秒で並列描画）、`escalation-ledger` / `telegraph-escrow`、`BotGuard`（Gnoテストネット稼働中）、`raiten-shogi`（やねうら王NNUE移植・9,112局面一致）などを開発・公開しています。
+
+Contact: `contact@a2taka.is-a.dev`
