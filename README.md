@@ -25,7 +25,7 @@ I build, port, and benchmark AI/ML tools and decide what to keep by measurement�
 - **BotGuard** *(Live Gno `onyx-1` Testnet: [r/g1vrctyvv7ueac95qjgevgwhgfv7lxehdm4rye4r/botguard](https://latest.testnets.gno.land/r/g1vrctyvv7ueac95qjgevgwhgfv7lxehdm4rye4r/botguard))* — Pure-Gno Realm (`6/6` tests) enforcing strategy pre-registration, trial-deflated E-Process gates, role separation, and Tombstone Ledger, paired with a live-exchange Python linter + 4-bit TurboQuant duplicate blocker.
 - **mdtomovie** *(local)* — Deterministic Markdown-to-MP4 Skia engine with per-card MD5 incremental caching (**~58 fps at 1080p**, dual-character alpha rigs, `7/7` tests).
 - **[VoiceCircuits](https://github.com/a2taka-sourse/VoiceCircuits)** & **yomi** — Rust AVX2 bit-sliced runtime for [Griffith](https://github.com/tsukushi-gate/Griffith) LUT logic circuits and [haqumei](https://github.com/o24s/haqumei) Japanese G2P: replaced ONNX Runtime in `"何"` prediction with an exact Rust truth table (`35.6 µs → 0.157 µs`, 0 mismatches across 20k tests) and evaluated Irodori-TTS 1-layer MLP via `vceval` (`1.76 µs/frame` 1T / `0.37 µs/frame` 6T = `55–259×` kernel speedup, `0/23,040` bit mismatches).
-- **[sort_xplore](https://github.com/a2taka-sourse/sort_xplore)** (`v2` branch) — Combinatorial search & Lean 4 formal verification: Burnt Pancake full `n=10` exact table (`3,715,891,200` states, `D(10)=18`), `n=13` IDA* `38.8–40.1×` speedup, Pierre even-`n` witnesses up to `n=5000`, Ratliff–Rosenthal DP, and Sorting Networks AVX2/SAT toolkit.
+- **[sort_xplore](https://github.com/a2taka-sourse/sort_xplore)** — Combinatorial search & Lean 4 formal verification: Burnt Pancake full `n=10` exact table (`3,715,891,200` states, `D(10)=18`), `n=13` IDA* `38.8–40.1×` speedup, Pierre even-`n` witnesses up to `n=5000`, Ratliff–Rosenthal DP, and Sorting Networks AVX2/SAT toolkit.
 - **TubeLab** *(local)* — Chrome MV3 extension + standalone Web Studio + stdio MCP server (`34/34` tests).
 - **Style-Bert-VITS2** *(private)* — 6,989 clips (7.08h) Japanese speech dataset, Whisper CER evaluation, and 50% linear checkpoint merge (ep5+ep12).
 
@@ -51,4 +51,5 @@ I build, port, and benchmark AI/ML tools and decide what to keep by measurement�
 
 比較実験・数値検証・再現テストまで含めて実装する、検証重視のAI/ML・Rust・Skia・MCPエンジニアです。`analogy-bench`（Rust 4-bit量子化・Stateful Memory Compiler・MCPサーバー）、`skia-frames`（8GB RAMで透過PNG 8,858枚を4分57秒で並列描画）、`escalation-ledger` / `telegraph-escrow`、`BotGuard`（Gnoテストネット稼働中）、`raiten-shogi`（やねうら王NNUE移植・9,112局面一致）などを開発・公開しています。
 
+Portfolio: [a2taka.is-a.dev](https://a2taka.is-a.dev)  
 Contact: `contact@a2taka.is-a.dev`
